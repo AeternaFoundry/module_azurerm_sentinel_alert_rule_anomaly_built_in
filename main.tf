@@ -6,5 +6,15 @@ resource "azurerm_sentinel_alert_rule_anomaly_built_in" "sentinel_alert_rule_ano
   mode                       = each.value.mode
   display_name               = each.value.display_name
   name                       = each.value.name
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
